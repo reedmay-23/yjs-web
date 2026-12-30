@@ -152,7 +152,7 @@ const unwrap = <T>(payload: unknown): T => {
 };
 
 export const getAccessToken = () => sessionStorage.getItem(ACCESS_TOKEN_KEY);
-const getRefreshToken = () => sessionStorage.getItem(REFRESH_TOKEN_KEY);
+export const getRefreshToken = () => sessionStorage.getItem(REFRESH_TOKEN_KEY);
 
 export const setAuthTokens = (tokens: Partial<AuthTokens>) => {
   if (tokens.accessToken) {
@@ -362,6 +362,39 @@ export const getDocumentList = async () => {
   }
 
   return [];
+};
+
+export type CurrentUserProfile = {
+  id: number;
+  account: string;
+  name: string;
+  username: string;
+};
+
+export type DocumentStatistics = {
+  totalDocuments: number;
+  todayUpdatedDocuments: number;
+  onlineCollaborators: number;
+};
+
+export const getCurrentUser = async () => {
+  const response = await apiClient.get("/auth/me");
+  return unwrap<CurrentUserProfile>(response.data);
+};
+
+export const updateProfile = async (payload: { username: string }) => {
+  const response = await apiClient.patch("/auth/profile", payload);
+  return unwrap<CurrentUserProfile>(response.data);
+};
+
+export const changePassword = async (payload: { currentPassword: string; newPassword: string }) => {
+  const response = await apiClient.post("/auth/change-password", payload);
+  return unwrap<{ changed: boolean }>(response.data);
+};
+
+export const getDocumentStatistics = async () => {
+  const response = await apiClient.get("/document/statistics");
+  return unwrap<DocumentStatistics>(response.data);
 };
 
 export const deleteDocument = async (id: string | number) => {

@@ -7,6 +7,7 @@ import TipTapEditor from "@/components/TipTapEditor/TipTapEditor.vue";
 import { getActiveSessions, getDocumentList } from "@/services/api";
 import type { OnlineUsersChangedEvent } from "@/services/collab1";
 import { getCurrentAccount } from "@/utils/session";
+import { loadPreferences } from "@/utils/preferences";
 import {
   getApiErrorMessage,
   mapDocument,
@@ -129,7 +130,10 @@ const backToDocuments = async () => {
   await router.push({ name: "documents" });
 };
 
-onMounted(loadDocument);
+onMounted(() => {
+  loadPreferences(currentAccount.value);
+  void loadDocument();
+});
 watch(routeDocId, loadDocument);
 </script>
 

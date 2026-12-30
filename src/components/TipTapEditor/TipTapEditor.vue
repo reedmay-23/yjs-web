@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import TiptapToolbarGroup from "./TipTapToolbarGroup.vue";
 import TiptapToolbarButton from "./TiptapToolbarButton.vue";
 import AppDialog from "@/components/Common/AppDialog.vue";
@@ -47,6 +47,7 @@ import type { FeatureEvent } from "@/services/collabFeatures";
 import { useFeatureSocket } from "@/composables/useFeatureSocket";
 import type { ChatMessage, ChatRoom, ResourceId } from "@/types/collab-features";
 import { tiptapExtensions } from "@/utils/tiptap";
+import { EDITOR_PAGE_WIDTH_PX, preferences } from "@/utils/preferences";
 
 const model = defineModel<string>({
   required: true,
@@ -928,10 +929,18 @@ onBeforeUnmount(() => {
 
     <div class="flex min-h-[calc(100vh-180px)] flex-col">
       <div class="flex-1 overflow-y-auto bg-white">
-        <EditorContent :editor="editorInstance" />
+        <div
+          class="editor-preference-canvas"
+          :style="{
+            '--editor-font-size': `${preferences.editorFontSize}px`,
+            '--editor-max-width': EDITOR_PAGE_WIDTH_PX[preferences.editorPageWidth],
+          }"
+        >
+          <EditorContent :editor="editorInstance" />
+        </div>
       </div>
 
-      <div class="border-t border-slate-200 bg-slate-50 px-5 py-3 text-right text-sm text-slate-500">
+      <div class="border-t border-slate-200 bg-slate-50 py-3 pl-5 pr-20 text-right text-sm text-slate-500">
         {{ editorInstance?.storage.characterCount.characters() }} 字
         {{ editorInstance?.storage.characterCount.words() }} words
       </div>
@@ -1251,6 +1260,13 @@ onBeforeUnmount(() => {
 
 <style lang="scss">
 @use "@/assets/css/tiptap.scss" as *;
+
+.editor-preference-canvas .ProseMirror.tiptap-prose {
+  font-size: var(--editor-font-size, 16px);
+  max-width: var(--editor-max-width, none);
+  margin-left: auto;
+  margin-right: auto;
+}
 
 .editor-collaboration-block {
   display: flex;
