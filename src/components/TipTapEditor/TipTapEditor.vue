@@ -487,6 +487,7 @@ const collaborationFeature: Partial<Record<SlashCommandItem["id"], string>> = {
   spreadsheet: "spreadsheet",
   media: "media",
   gomoku: "gomoku",
+  mahjong: "mahjong",
 };
 
 const executeSlashCommand = async (item: SlashCommandItem) => {

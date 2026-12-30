@@ -2,7 +2,7 @@ export type SlashCommandId =
   | "paragraph" | "heading1" | "heading2" | "heading3"
   | "bulletList" | "orderedList" | "blockquote" | "codeBlock" | "divider"
   | "table" | "image" | "video"
-  | "whiteboard" | "taskBoard" | "spreadsheet" | "media" | "gomoku";
+  | "whiteboard" | "taskBoard" | "spreadsheet" | "media" | "gomoku" | "mahjong";
 
 export type SlashCommandItem = {
   id: SlashCommandId;
@@ -33,6 +33,7 @@ export const slashCommands: SlashCommandItem[] = [
   { id: "spreadsheet", label: "协作表格", englishName: "Spreadsheet", command: "spreadsheet", aliases: ["sheet", "cells"], description: "插入公式与数据协作表格入口", category: "协作内容", badge: "FX" },
   { id: "media", label: "媒体标注", englishName: "Media Annotation", command: "media", aliases: ["annotate", "review"], description: "插入图片、视频与音频标注入口", category: "协作内容", badge: "AV" },
   { id: "gomoku", label: "五子棋", englishName: "Gomoku", command: "gomoku", aliases: ["game", "chess", "wuziqi", "五子棋"], description: "插入与当前文档关联的实时五子棋对战", category: "协作内容", badge: "GK" },
+  { id: "mahjong", label: "麻将", englishName: "Mahjong", command: "mahjong", aliases: ["majiang", "mj", "麻将"], description: "插入 4 人实时麻将（大众/南京/哈尔滨玩法）", category: "协作内容", badge: "MJ" },
 ];
 
 export const filterSlashCommands = (query: string) => {

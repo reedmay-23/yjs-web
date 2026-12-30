@@ -7,6 +7,7 @@ import SpreadsheetPanel from "@/components/Collaboration/SpreadsheetPanel.vue";
 import TaskBoardPanel from "@/components/Collaboration/TaskBoardPanel.vue";
 import WhiteboardPanel from "@/components/Collaboration/WhiteboardPanel.vue";
 import GomokuOnlineGame from "@/components/Game/gomoku/GomokuOnlineGame.vue";
+import MahjongGame from "@/components/Game/mahjong/MahjongGame.vue";
 import type { ResourceId } from "@/types/collab-features";
 import { getCurrentAccount } from "@/utils/session";
 import IconChevronDown from "~icons/tabler/chevron-down";
@@ -29,6 +30,7 @@ const featureMeta = {
   spreadsheet: { title: "协作表格", english: "Spreadsheet", badge: "FX", component: SpreadsheetPanel },
   media: { title: "媒体标注", english: "Media Annotation", badge: "AV", component: MediaPanel },
   gomoku: { title: "五子棋", english: "Gomoku", badge: "GK", component: GomokuOnlineGame },
+  mahjong: { title: "麻将", english: "Mahjong", badge: "MJ", component: MahjongGame },
 } as const;
 
 type FeatureKey = keyof typeof featureMeta;
